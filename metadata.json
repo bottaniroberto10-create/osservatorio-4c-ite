@@ -1,0 +1,6 @@
+{
+  "name": "Osservatorio 4C ITE — Dalla finzione cinematografica alla realtà del narcotraffico",
+  "description": "Dossier Civico N. 04 della Classe 4C ITE (A.S. 2026/27): analisi giuridica (D.P.R. 309/90), sanitaria (Fentanyl), economica (Value Chain UNODC), comparata (Italia vs Olanda) e simulatore interattivo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

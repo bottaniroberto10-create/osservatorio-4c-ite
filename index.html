@@ -1,0 +1,3103 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Osservatorio 4C ITE — Dalla finzione cinematografica alla realtà del narcotraffico</title>
+  <meta name="description" content="Dossier Civico N. 04 della Classe 4C ITE (A.S. 2026/27): analisi giuridica (D.P.R. 309/90), sanitaria (Fentanyl), economica (Value Chain UNODC), comparata (Italia vs Olanda) e simulatore interattivo." />
+  <meta property="og:title" content="Osservatorio 4C ITE — Dalla finzione cinematografica alla realtà del narcotraffico" />
+  <meta property="og:description" content="Dossier Civico N. 04 della Classe 4C ITE (A.S. 2026/27): analisi giuridica, sanitaria, economica e simulatore interattivo." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #F7F6F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFEDE6;
+      --bg-ink: #111827;
+      --bg-ink-soft: #1E293B;
+      --border-hairline: #E2E0D8;
+      --border-strong: #C9C5B8;
+      --text-primary: #1A1A1A;
+      --text-secondary: #4B4943;
+      --text-muted: #6B6860;
+      --text-on-ink: #F8FAFC;
+      --text-on-ink-muted: #CBD5E1;
+      --accent-blue: #1E3A8A;
+      --accent-blue-hover: #172E6E;
+      --accent-blue-soft: #EFF4FF;
+      --accent-red: #C81E1E;
+      --accent-red-soft: #FEF2F2;
+      --accent-green: #166534;
+      --accent-green-soft: #F0FDF4;
+      --accent-gold: #D97706;
+      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --container-max: 1180px;
+      --header-height: 64px;
+      --shadow-subtle: 0 1px 2px rgba(26, 26, 26, 0.04);
+      --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --base-size: 16px;
+      --body-weight: 400;
+    }
+
+    html.projection-mode {
+      --bg-paper: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F2EC;
+      --border-hairline: #B8B4A6;
+      --border-strong: #1A1A1A;
+      --text-primary: #000000;
+      --text-secondary: #1A1A1A;
+      --text-muted: #333333;
+      --accent-blue: #142B6F;
+      --accent-red: #B01414;
+      --base-size: 20px;
+      --body-weight: 500;
+      --container-max: 1320px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 24px);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-weight: var(--body-weight);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 3vw, 32px);
+    }
+
+    /* Sticky Top Bar (3-zone editorial contract) */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--header-height);
+      background-color: rgba(247, 246, 242, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    html.projection-mode .site-header {
+      background-color: #FFFFFF;
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 22px;
+    }
+
+    @media (min-width: 960px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--accent-blue);
+      border-bottom-color: var(--accent-blue);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-projection {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn-projection:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .btn-projection[aria-pressed="true"] {
+      background-color: var(--bg-ink);
+      color: var(--text-on-ink);
+      border-color: var(--bg-ink);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 40px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      z-index: 95;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 12px 16px 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer-link:hover {
+      background-color: var(--bg-subtle);
+      color: var(--accent-blue);
+    }
+
+    .reading-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-fill {
+      height: 100%;
+      width: 100%;
+      background-color: var(--accent-blue);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* Main Layout */
+    main {
+      padding-top: var(--header-height);
+    }
+
+    .section-block {
+      padding-block: clamp(48px, 6vw, 84px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-block:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Meta Kicker (Zero-Pill Clean Typographic Separators) */
+    .editorial-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .editorial-kicker strong {
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .editorial-kicker--alert strong {
+      color: var(--accent-red);
+    }
+
+    .chapter-header {
+      margin-bottom: clamp(28px, 3.5vw, 44px);
+    }
+
+    .chapter-title {
+      margin-top: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    .chapter-lead {
+      margin-top: 12px;
+      max-width: 68ch;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Hero / Copertina */
+    .hero-section {
+      padding-block: clamp(40px, 5vw, 72px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.35fr 0.95fr;
+        gap: 44px;
+      }
+    }
+
+    .hero-title {
+      margin-top: 16px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.15rem, 4.3vw, 3.65rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      margin-top: 20px;
+      max-width: 62ch;
+      font-size: 1.075rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .hero-authors {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-authors strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hero-cta-row {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background-color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    /* Scheda Metodologica */
+    .method-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .method-card-title {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .method-list {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .method-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-block: 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .method-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .method-row dt {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .method-row dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .method-note {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Indice Interattivo (5 Schede Numerate) */
+    .index-wrapper {
+      margin-top: 44px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .index-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .index-heading {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .index-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .index-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .index-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .index-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      text-align: left;
+      min-height: 130px;
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .index-card:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .index-card-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    .index-card--alert .index-card-num {
+      color: var(--accent-red);
+    }
+
+    .index-card-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .index-card-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Editorial Grids & Cards */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 900px) {
+      .split-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+      }
+    }
+
+    .card-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .card-ink {
+      background-color: var(--bg-ink);
+      color: var(--text-on-ink);
+      border: 1px solid var(--bg-ink);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+    }
+
+    .card-ink h3,
+    .card-ink h4 {
+      color: var(--text-on-ink);
+    }
+
+    .prose-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .prose-item {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .prose-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .prose-item h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .prose-item p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .figure-frame {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .figure-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 12px;
+    }
+
+    /* Segmented Filter Controls */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      border-color: var(--accent-blue);
+    }
+
+    /* Normative Table */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      text-align: left;
+    }
+
+    .dossier-table thead th {
+      background-color: var(--bg-ink);
+      color: var(--text-on-ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 14px 20px;
+    }
+
+    .dossier-table tbody td {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.94rem;
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    .dossier-table tbody tr {
+      transition: background-color var(--transition-fast);
+    }
+
+    .dossier-table tbody tr:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .dossier-table tbody tr.is-hidden {
+      display: none;
+    }
+
+    .td-strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .td-alert {
+      font-weight: 600;
+      color: var(--accent-red);
+    }
+
+    .td-blue {
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    .norm-detail-panel {
+      margin-top: 16px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 2px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+    }
+
+    /* Sanità & Fentanyl */
+    .neuro-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .neuro-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .neuro-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+
+    .neuro-card-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .neuro-card h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .neuro-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .fentanyl-alert-box {
+      margin-top: 32px;
+      background-color: var(--bg-ink);
+      color: var(--text-on-ink);
+      border-radius: var(--radius-md);
+      padding: clamp(24px, 3.5vw, 36px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      border-top: 4px solid var(--accent-red);
+    }
+
+    @media (min-width: 840px) {
+      .fentanyl-alert-box {
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 36px;
+      }
+    }
+
+    .dl50-readout {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .dl50-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #FBBF24;
+      letter-spacing: 0.06em;
+    }
+
+    .dl50-value {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: clamp(2.75rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: #F87171;
+    }
+
+    .dl50-sub {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: var(--text-on-ink-muted);
+    }
+
+    .fentanyl-copy h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .fentanyl-copy p {
+      color: var(--text-on-ink-muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .fentanyl-copy strong {
+      color: #FFFFFF;
+    }
+
+    /* Economia ITE: Macro KPI & Value Chain */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .kpi-card--red {
+      border-top-color: var(--accent-red);
+    }
+
+    .kpi-card--ink {
+      border-top-color: var(--bg-ink);
+    }
+
+    .kpi-number {
+      font-family: var(--font-mono);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .kpi-card--red .kpi-number {
+      color: var(--accent-red);
+    }
+
+    .kpi-title {
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .kpi-desc {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .vc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .vc-heading {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .vc-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .vc-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .vc-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--transition-fast);
+    }
+
+    .vc-card.is-expanded {
+      border-color: var(--accent-blue);
+    }
+
+    .vc-card--ink {
+      background-color: var(--bg-ink);
+      border-color: var(--bg-ink);
+      color: var(--text-on-ink);
+    }
+
+    .vc-card--ink.is-expanded {
+      border-color: var(--accent-gold);
+    }
+
+    .vc-trigger {
+      width: 100%;
+      padding: 20px 22px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      color: inherit;
+    }
+
+    .vc-step-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
+
+    .vc-card--ink .vc-step-kicker {
+      color: #FBBF24;
+    }
+
+    .vc-step-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: inherit;
+      margin-bottom: 4px;
+    }
+
+    .vc-step-summary {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .vc-card--ink .vc-step-summary {
+      color: var(--text-on-ink-muted);
+    }
+
+    .vc-toggle-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+    }
+
+    .vc-card--ink .vc-toggle-label {
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--text-on-ink);
+    }
+
+    .vc-panel {
+      display: none;
+      padding: 0 22px 20px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .vc-card--ink .vc-panel {
+      border-top-color: rgba(255, 255, 255, 0.14);
+      color: var(--text-on-ink-muted);
+    }
+
+    .vc-card.is-expanded .vc-panel {
+      display: block;
+      padding-top: 16px;
+    }
+
+    .vc-metric-note {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .vc-card--ink .vc-metric-note {
+      color: #FBBF24;
+    }
+
+    /* Diritto Comparato & Posizione Civica */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 840px) {
+      .compare-grid.is-split {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .model-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--bg-ink);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+    }
+
+    .model-card--nl {
+      border-top-color: var(--accent-blue);
+    }
+
+    .model-card.is-hidden {
+      display: none;
+    }
+
+    .model-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .model-card--nl .model-kicker {
+      color: var(--accent-blue);
+    }
+
+    .model-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .civic-box {
+      margin-top: 32px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .civic-banner {
+      background-color: var(--bg-ink);
+      color: #FFFFFF;
+      padding: 24px 28px;
+    }
+
+    .civic-banner-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #FBBF24;
+      margin-bottom: 8px;
+    }
+
+    .civic-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 600;
+      line-height: 1.35;
+      color: #FFFFFF;
+    }
+
+    .civic-body {
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 840px) {
+      .civic-body {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 32px;
+      }
+    }
+
+    .art32-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .art32-motto {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    /* Capitolo 05: Gioco Interattivo a Due Modalità */
+    .lab-shell {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: clamp(20px, 3.5vw, 34px);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .mode-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .mode-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 10px 18px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .mode-tab-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .mode-tab-btn[aria-selected="true"] {
+      background-color: var(--bg-ink);
+      color: #FFFFFF;
+      border-color: var(--bg-ink);
+    }
+
+    .mode-panel {
+      display: none;
+    }
+
+    .mode-panel.is-active {
+      display: block;
+    }
+
+    /* Modalità 1: Simulatore Value Chain Illecita */
+    .sim-stages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .sim-stages-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .sim-stages-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .sim-stage-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 112px;
+      padding: 16px 18px;
+      text-align: left;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .sim-stage-btn:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .sim-stage-btn.is-active {
+      background-color: var(--bg-ink);
+      border-color: var(--bg-ink);
+      color: #FFFFFF;
+    }
+
+    .sim-stage-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    .sim-stage-btn.is-active .sim-stage-num {
+      color: #FBBF24;
+    }
+
+    .sim-stage-name {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .sim-stage-tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .sim-stage-btn.is-active .sim-stage-tag {
+      color: var(--text-on-ink-muted);
+    }
+
+    .sim-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 900px) {
+      .sim-workspace {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .sim-meters-card {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .meter-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meter-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .meter-val {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .meter-track {
+      height: 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 2px;
+      transition: width 420ms cubic-bezier(0.16, 1, 0.3, 1), background-color var(--transition-fast);
+    }
+
+    .meter-fill--profit {
+      background-color: var(--accent-blue);
+    }
+
+    .meter-fill--risk {
+      background-color: var(--accent-red);
+    }
+
+    .meter-fill--launder {
+      background-color: var(--bg-ink);
+    }
+
+    .meter-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .sim-detail-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .sim-detail-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    .sim-detail-title {
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .sim-detail-body {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .sim-asymmetry-box {
+      padding: 14px 16px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* Modalità 2: Confronto Rischio & Soglie */
+    .comp-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .comp-split {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .comp-box {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .comp-box-head {
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 12px;
+    }
+
+    .comp-box-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-red);
+      margin-bottom: 4px;
+    }
+
+    .comp-box--law .comp-box-kicker {
+      color: var(--accent-blue);
+    }
+
+    .comp-box-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+    }
+
+    .dose-slider-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+
+    .dose-slider-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .dose-readout {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .dose-range {
+      width: 100%;
+      accent-color: var(--accent-red);
+      cursor: pointer;
+      height: 28px;
+    }
+
+    .dose-status-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+    }
+
+    .dose-status-card.is-lethal {
+      background-color: var(--bg-ink);
+      color: #FFFFFF;
+      border-color: var(--accent-red);
+    }
+
+    .dose-status-card.is-antidote {
+      background-color: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .potency-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .law-outcome-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--accent-blue);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .law-outcome-card.is-penal {
+      border-top-color: var(--accent-red);
+    }
+
+    .law-outcome-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 540px) {
+      .law-outcome-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .law-fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .law-fact-val {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      padding-block: 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-back-top {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      padding: 8px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    .footer-back-top:hover {
+      border-color: var(--accent-blue);
+    }
+
+    /* Subtle target highlight on anchor jump */
+    @keyframes sectionFlash {
+      0% { opacity: 0.75; }
+      100% { opacity: 1; }
+    }
+
+    .section-highlight {
+      animation: sectionFlash 0.35s ease-out;
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#copertina" class="brand-mark">Osservatorio 4C ITE</a>
+
+      <nav class="desktop-nav" aria-label="Indice dei capitoli">
+        <a href="#diritto" class="nav-link" data-nav="diritto">01 Diritto</a>
+        <a href="#sanita" class="nav-link" data-nav="sanita">02 Sanità</a>
+        <a href="#economia" class="nav-link" data-nav="economia">03 Economia</a>
+        <a href="#comparato" class="nav-link" data-nav="comparato">04 Comparato</a>
+        <a href="#sfida" class="nav-link" data-nav="sfida">05 Simulatore</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="projectionToggle"
+          class="btn-projection"
+          aria-pressed="false"
+          title="Ingrandisce i caratteri e aumenta il contrasto per la lettura sulla LIM"
+        >
+          <span id="projectionLabel">Modalità Proiezione</span>
+        </button>
+        <button
+          type="button"
+          id="mobileMenuToggle"
+          class="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          Capitoli
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-fill" id="readingProgressFill"></div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu rapido capitoli">
+    <div class="container mobile-drawer-list">
+      <a href="#indice" class="mobile-drawer-link">Indice del Dossier <span>#</span></a>
+      <a href="#diritto" class="mobile-drawer-link">01 · Diritto — Radar Normativo DPR 309/90 <span>↓</span></a>
+      <a href="#sanita" class="mobile-drawer-link">02 · Sanità — Rischio Fentanyl &amp; Neurobiologia <span>↓</span></a>
+      <a href="#economia" class="mobile-drawer-link">03 · Economia ITE — Mercato Illecito &amp; Value Chain <span>↓</span></a>
+      <a href="#comparato" class="mobile-drawer-link">04 · Diritto Comparato — Italia vs. Olanda <span>↓</span></a>
+      <a href="#sfida" class="mobile-drawer-link">05 · Gioco Interattivo — Value Chain &amp; Soglie <span>↓</span></a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 1. COPERTINA + SCHEDA METODOLOGICA + INDICE INTERATTIVO -->
+    <section id="copertina" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="editorial-kicker">
+              <strong>Dossier Civico N. 04</strong>
+              <span aria-hidden="true">·</span>
+              <span>Classe 4C ITE</span>
+              <span aria-hidden="true">·</span>
+              <span>A.S. 2026/27</span>
+              <span aria-hidden="true">·</span>
+              <span>Prof.ssa Aquini</span>
+            </div>
+
+            <h1 class="hero-title">Dalla finzione cinematografica alla realtà del narcotraffico</h1>
+
+            <p class="hero-subtitle">
+              Un percorso interdisciplinare che mette a confronto la narrazione del film
+              <em>«Smetto quando voglio»</em> (Sydney Sibilia, 2014) con i dati reali dell'inchiesta
+              <em>«PresaDiretta: Fentanyl, overdose globale»</em> (RaiPlay, 2025) e le linee guida
+              della <strong>Nota MIM sull'educazione civica</strong>, tra diritto, salute pubblica ed economia aziendale.
+            </p>
+
+            <p class="hero-authors">
+              <strong>Autori:</strong> Simone Alfrandi, Roberto Bottani, Mattia Caselli, Welid Mohamed Said
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#indice" class="btn-primary">Esplora il Dossier ↓</a>
+              <a href="#economia" class="btn-secondary">Vai all'Analisi Economica ITE →</a>
+            </div>
+          </div>
+
+          <aside class="method-card" aria-label="Scheda Metodologica">
+            <div>
+              <h2 class="method-card-title">SCHEDA METODOLOGICA</h2>
+              <dl class="method-list">
+                <div class="method-row">
+                  <dt>Testo Unico</dt>
+                  <dd class="tabular">D.P.R. 309/1990</dd>
+                </div>
+                <div class="method-row">
+                  <dt>Fonte Economica</dt>
+                  <dd class="tabular">UNODC · DCSA</dd>
+                </div>
+                <div class="method-row">
+                  <dt>Focus Sanitario</dt>
+                  <dd class="tabular">Fentanyl · 2 mg DL50</dd>
+                </div>
+                <div class="method-row">
+                  <dt>Presidio Costituzionale</dt>
+                  <dd class="tabular">Art. 32 Cost. · Ser.D.</dd>
+                </div>
+              </dl>
+            </div>
+            <p class="method-note">
+              Fonti verificate per il laboratorio di Educazione Civica 4C ITE: normativa nazionale vigente,
+              World Drug Report (UNODC), Direzione Centrale per i Servizi Antidroga (DCSA) e documentazione sanitaria MIM.
+            </p>
+          </aside>
+        </div>
+
+        <!-- Indice Cliccabile del Dossier -->
+        <div id="indice" class="index-wrapper">
+          <div class="index-heading-row">
+            <h2 class="index-heading">Indice interattivo del Dossier</h2>
+            <span class="editorial-kicker">Seleziona un capitolo per scorrere direttamente alla sezione</span>
+          </div>
+
+          <div class="index-grid">
+            <a href="#diritto" class="index-card">
+              <span class="index-card-num">01 · DIRITTO</span>
+              <span class="index-card-title">Radar Normativo D.P.R. 309/90</span>
+              <span class="index-card-arrow">Vai al capitolo ↓</span>
+            </a>
+
+            <a href="#sanita" class="index-card index-card--alert">
+              <span class="index-card-num">02 · SANITÀ</span>
+              <span class="index-card-title">Rischio Fentanyl &amp; Neurobiologia</span>
+              <span class="index-card-arrow">Vai al capitolo ↓</span>
+            </a>
+
+            <a href="#economia" class="index-card">
+              <span class="index-card-num">03 · ECONOMIA ITE</span>
+              <span class="index-card-title">Il Mercato Illecito &amp; Value Chain</span>
+              <span class="index-card-arrow">Vai al capitolo ↓</span>
+            </a>
+
+            <a href="#comparato" class="index-card">
+              <span class="index-card-num">04 · DIRITTO COMPARATO</span>
+              <span class="index-card-title">Italia vs. Olanda &amp; Posizione Civica</span>
+              <span class="index-card-arrow">Vai al capitolo ↓</span>
+            </a>
+
+            <a href="#sfida" class="index-card">
+              <span class="index-card-num">05 · GIOCO INTERATTIVO</span>
+              <span class="index-card-title">Simulatore Value Chain &amp; Soglie</span>
+              <span class="index-card-arrow">Avvia il laboratorio ↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CAPITOLO 01 · DIRITTO — RADAR NORMATIVO DPR 309/90 -->
+    <section id="diritto" class="section-block">
+      <div class="container">
+        <header class="chapter-header">
+          <div class="editorial-kicker">
+            <strong>Capitolo 01 · Diritto</strong>
+            <span aria-hidden="true">·</span>
+            <span>Cinema vs. Realtà Giuridica</span>
+            <span aria-hidden="true">·</span>
+            <span>Artt. 13–14, 73, 74, 75</span>
+          </div>
+          <h2 class="chapter-title">Radar Normativo D.P.R. 309/90: dal laboratorio universitario al reato</h2>
+          <p class="chapter-lead">
+            Nel film <em>«Smetto quando voglio»</em> (2014), un gruppo di ricercatori precari sfrutta un
+            vuoto normativo sintetizzando nuove molecole non ancora inserite negli elenchi ministeriali.
+            Nella realtà dell'ordinamento italiano, il legislatore chiude questo scarto temporale con strumenti rapidi.
+          </p>
+        </header>
+
+        <div class="split-grid" style="margin-bottom: 36px;">
+          <div class="card-surface">
+            <div class="prose-list">
+              <div class="prose-item">
+                <h3>Il paradosso delle «Smart Drugs»</h3>
+                <p>
+                  Le nuove sostanze psicoattive nascono modificando lievemente la struttura chimica di molecole note
+                  per aggirare i divieti formali, puntando sull'illusione della «droga legale» vendibile senza sanzioni penali.
+                </p>
+              </div>
+              <div class="prose-item">
+                <h3>Risposta della legge: Artt. 13–14 e inserimento per analoghi</h3>
+                <p>
+                  Il Testo Unico Stupefacenti (D.P.R. 9 ottobre 1990, n. 309) prevede l'aggiornamento tempestivo
+                  delle Tabelle Ministeriali tramite decreto del Ministero della Salute e l'inserimento per
+                  <strong>classi di analoghi strutturali</strong>: non serve attendere la singola molecola per renderla illecita.
+                </p>
+              </div>
+              <div class="prose-item">
+                <h3>Dal gruppo di ricerca all'associazione criminale</h3>
+                <p>
+                  Quando tre o più persone si organizzano stabilmente per produrre, sintetizzare o distribuire
+                  sostanze vietate, la «banda» del film integra nella realtà il reato di <strong>associazione
+                  finalizzata al traffico illecito</strong> (Art. 74), con pene severissime.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="figure-frame">
+            <svg viewBox="0 0 420 230" width="100%" height="auto" role="img" aria-label="Schema grafico di beuta da laboratorio da 250 ml e struttura chimica degli analoghi normativi">
+              <rect x="0" y="0" width="420" height="230" fill="#F7F6F2" rx="4" />
+              <!-- Grid technical background -->
+              <line x1="20" y1="190" x2="400" y2="190" stroke="#C9C5B8" stroke-width="1" />
+              <!-- Erlenmeyer Flask 250ml -->
+              <g transform="translate(55, 24)">
+                <path d="M52 14 L82 14 L82 48 L120 144 C124 154 117 164 106 164 L28 164 C17 164 10 154 14 144 L52 48 Z" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.5" />
+                <path d="M22 132 L112 132 L117 144 C120 152 114 159 105 159 L29 159 C20 159 14 152 17 144 Z" fill="#DBEAFE" />
+                <line x1="47" y1="14" x2="87" y2="14" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round" />
+                <line x1="56" y1="78" x2="72" y2="78" stroke="#64748B" stroke-width="1.5" />
+                <line x1="50" y1="98" x2="72" y2="98" stroke="#64748B" stroke-width="1.5" />
+                <line x1="44" y1="118" x2="72" y2="118" stroke="#64748B" stroke-width="1.5" />
+                <text x="67" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1E3A8A">250 ml</text>
+              </g>
+              <!-- Arrow to Law -->
+              <line x1="196" y1="110" x2="236" y2="110" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="4 3" />
+              <polygon points="236,105 246,110 236,115" fill="#1A1A1A" />
+              <!-- Molecular Ring & Statute Box -->
+              <g transform="translate(256, 40)">
+                <rect x="0" y="0" width="142" height="142" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1.5" rx="4" />
+                <polygon points="71,24 93,37 93,63 71,76 49,63 49,37" fill="none" stroke="#C81E1E" stroke-width="2.2" />
+                <circle cx="71" cy="50" r="10" fill="none" stroke="#C81E1E" stroke-width="1.5" stroke-dasharray="3 2" />
+                <line x1="93" y1="37" x2="111" y2="27" stroke="#1A1A1A" stroke-width="2" />
+                <circle cx="114" cy="25" r="4" fill="#1E3A8A" />
+                <text x="71" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1A1A1A">ARTT. 13-14</text>
+                <text x="71" y="119" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#4B4943">Analogo strutturale</text>
+              </g>
+            </svg>
+            <figcaption class="figure-caption">
+              <strong>Fig. 1 — Dalla sintesi chimica al controllo tabellare.</strong> L'inserimento per analoghi
+              impedisce che piccole modifiche molecolari mantengano le sostanze fuori dai divieti del D.P.R. 309/90.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Tabella / Schede Interattive DPR 309/90 -->
+        <div>
+          <div class="filter-bar" role="group" aria-label="Filtra norme del DPR 309/90">
+            <button type="button" class="filter-btn" data-norm-filter="all" aria-pressed="true">Tutte le norme</button>
+            <button type="button" class="filter-btn" data-norm-filter="tabella1" aria-pressed="false">Tabella I (Fentanyl)</button>
+            <button type="button" class="filter-btn" data-norm-filter="art73-74" aria-pressed="false">Artt. 73 e 74 (Penale)</button>
+            <button type="button" class="filter-btn" data-norm-filter="art75" aria-pressed="false">Art. 75 (Uso personale)</button>
+            <button type="button" class="filter-btn" data-norm-filter="serd" aria-pressed="false">Prevenzione &amp; Ser.D.</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="dossier-table" aria-label="Quadro sanzionatorio del Testo Unico Stupefacenti D.P.R. 309/90">
+              <thead>
+                <tr>
+                  <th>Ambito Normativo</th>
+                  <th>Riferimento D.P.R. 309/90</th>
+                  <th>Conseguenze Giuridiche e Tutele</th>
+                </tr>
+              </thead>
+              <tbody id="normTableBody">
+                <tr data-norm-row="tabella1">
+                  <td class="td-strong">Tabelle Ministeriali</td>
+                  <td class="mono">Tabella I (Fentanyl, oppioidi)</td>
+                  <td>
+                    <strong>Divieto assoluto</strong> per uso non terapeutico e obbligo di <strong>ricetta non ripetibile</strong>
+                    per impieghi clinici autorizzati. Distinzione netta tra farmaci legali sotto controllo medico e sostanze illegali.
+                  </td>
+                </tr>
+                <tr data-norm-row="art73-74">
+                  <td class="td-strong">Spaccio e Associazione</td>
+                  <td class="mono">Art. 73 e Art. 74 (3+ persone)</td>
+                  <td class="td-alert">
+                    Reclusione da 6 a 20 anni (fino a 20+ anni per i promotori dell'associazione ex Art. 74) e multe fino a 260.000 €.
+                  </td>
+                </tr>
+                <tr data-norm-row="art75">
+                  <td class="td-strong">Uso Personale</td>
+                  <td class="mono">Art. 75 (Illecito amministrativo)</td>
+                  <td>
+                    Non costituisce reato penale, ma comporta <strong>sospensione della patente di guida, del passaporto</strong>,
+                    del porto d'armi e convocazione obbligatoria presso la Prefettura (N.O.T.).
+                  </td>
+                </tr>
+                <tr data-norm-row="serd">
+                  <td class="td-strong">Prevenzione e Cura</td>
+                  <td class="mono">Nota MIM 2025 e servizi Ser.D.</td>
+                  <td class="td-blue">
+                    Educazione scolastica, informazione scientifica e presa in carico sanitaria e riabilitativa gratuita
+                    presso i Servizi per le Dipendenze (Ser.D.) del Servizio Sanitario Nazionale.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="norm-detail-panel" id="normDetailPanel" aria-live="polite">
+            <strong class="mono" style="font-size: 0.82rem; color: var(--accent-blue);">NOTA DI LETTURA GIURIDICA · D.P.R. 309/1990</strong>
+            <p id="normDetailText" style="margin-top: 6px; font-size: 0.94rem; color: var(--text-secondary);">
+              Il Testo Unico distingue nettamente tra la sfera penale (produzione, traffico, cessione e associazione criminale,
+              Artt. 73 e 74), la sfera amministrativa (detenzione per uso esclusivamente personale, Art. 75) e il presidio sanitario
+              e preventivo affidato a scuola e Ser.D. Seleziona un filtro sopra per approfondire ogni singolo dispositivo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CAPITOLO 02 · SANITÀ — RISCHIO FENTANYL & NEUROBIOLOGIA -->
+    <section id="sanita" class="section-block">
+      <div class="container">
+        <header class="chapter-header">
+          <div class="editorial-kicker editorial-kicker--alert">
+            <strong>Capitolo 02 · Sanità</strong>
+            <span aria-hidden="true">·</span>
+            <span>Neurobiologia delle dipendenze</span>
+            <span aria-hidden="true">·</span>
+            <span>Allerta MIM &amp; PresaDiretta 2025</span>
+          </div>
+          <h2 class="chapter-title">Rischio Fentanyl &amp; Neurobiologia: tolleranza, dipendenza e dose letale</h2>
+          <p class="chapter-lead">
+            Le sostanze stupefacenti alterano la comunicazione chimica tra i neuroni nello spazio sinaptico,
+            modificando progressivamente il sistema di ricompensa cerebrale fino a compromettere il controllo volontario.
+          </p>
+        </header>
+
+        <div class="split-grid">
+          <figure class="figure-frame">
+            <svg viewBox="0 0 460 280" width="100%" height="auto" role="img" aria-label="Diagramma scientifico semplificato della sinapsi neuronale: terminazione presinaptica, vescicole, fessura sinaptica e recettori postsinaptici">
+              <rect x="0" y="0" width="460" height="280" fill="#F7F6F2" rx="4" />
+              <!-- Presynaptic terminal -->
+              <path d="M120 20 L340 20 L315 86 C305 112 275 124 230 124 C185 124 155 112 145 86 Z" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="2" />
+              <text x="230" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1E3A8A">NEURONE PRESINAPTICO</text>
+              <!-- Vesicles -->
+              <circle cx="195" cy="84" r="14" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+              <circle cx="191" cy="81" r="2.5" fill="#C81E1E" />
+              <circle cx="199" cy="85" r="2.5" fill="#C81E1E" />
+              <circle cx="194" cy="89" r="2.5" fill="#C81E1E" />
+
+              <circle cx="265" cy="82" r="14" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+              <circle cx="262" cy="79" r="2.5" fill="#C81E1E" />
+              <circle cx="269" cy="84" r="2.5" fill="#C81E1E" />
+              <circle cx="263" cy="88" r="2.5" fill="#C81E1E" />
+
+              <!-- Synaptic cleft neurotransmitters -->
+              <text x="72" y="152" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#4B4943">Fessura sinaptica</text>
+              <line x1="175" y1="148" x2="210" y2="148" stroke="#C9C5B8" stroke-width="1" stroke-dasharray="3 2" />
+              <circle cx="218" cy="144" r="3.5" fill="#C81E1E" />
+              <circle cx="233" cy="153" r="3.5" fill="#C81E1E" />
+              <circle cx="249" cy="142" r="3.5" fill="#C81E1E" />
+              <circle cx="226" cy="166" r="3.5" fill="#C81E1E" />
+              <circle cx="244" cy="167" r="3.5" fill="#C81E1E" />
+
+              <!-- Postsynaptic membrane -->
+              <path d="M90 206 C140 184 320 184 370 206 L370 262 L90 262 Z" fill="#FEE2E2" stroke="#C81E1E" stroke-width="2" />
+              <!-- Receptors -->
+              <rect x="172" y="182" width="18" height="22" rx="3" fill="#1E3A8A" />
+              <rect x="221" y="178" width="18" height="22" rx="3" fill="#1E3A8A" />
+              <rect x="270" y="182" width="18" height="22" rx="3" fill="#1E3A8A" />
+              <text x="230" y="230" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1A1A1A">RECETTORI POSTSINAPTICI</text>
+              <text x="230" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#4B4943">Desensibilizzazione → Tolleranza &amp; Dipendenza</text>
+            </svg>
+            <figcaption class="figure-caption">
+              <strong>Fig. 2 — Meccanismo sinaptico.</strong> La sovrastimolazione artificiale dei recettori
+              riduce la sensibilità naturale (<em>down-regulation</em>), innescando tolleranza e bisogno compulsivo.
+            </figcaption>
+          </figure>
+
+          <div class="neuro-grid">
+            <article class="neuro-card">
+              <div class="neuro-card-num">01 · IMPATTO COGNITIVO</div>
+              <h3>Alterazione cognitiva</h3>
+              <p>Perdita di lucidità, rallentamento dei riflessi, deficit di memoria di lavoro e compromissione della capacità decisionale.</p>
+            </article>
+
+            <article class="neuro-card">
+              <div class="neuro-card-num">02 · ADATTAMENTO</div>
+              <h3>Tolleranza biologica</h3>
+              <p>L'organismo riduce la risposta recettoriale: servono dosi progressivamente crescenti per ottenere lo stesso effetto iniziale.</p>
+            </article>
+
+            <article class="neuro-card">
+              <div class="neuro-card-num">03 · SOSPENSIONE</div>
+              <h3>Dipendenza fisica</h3>
+              <p>Alla sospensione della sostanza insorgono crisi d'astinenza severe con sintomi somatici acuti e disfunzioni neurovegetative.</p>
+            </article>
+
+            <article class="neuro-card">
+              <div class="neuro-card-num">04 · CRAVING</div>
+              <h3>Dipendenza psichica</h3>
+              <p>Bisogno compulsivo e incontrollabile di assumere la sostanza che compromette autonomia, relazioni e libertà individuale.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Focus Allerta MIM & PresaDiretta sul Fentanyl -->
+        <div class="fentanyl-alert-box" role="region" aria-label="Focus Allerta Sanitaria Fentanyl">
+          <div class="dl50-readout">
+            <div class="dl50-label">DOSE LETALE MEDIA (DL50)</div>
+            <div class="dl50-value tabular">2 mg</div>
+            <div class="dl50-sub">Pari alla punta di una matita</div>
+
+            <!-- Visual miniature comparison SVG -->
+            <svg viewBox="0 0 260 64" width="240" height="60" style="margin-top: 16px;" role="img" aria-label="Confronto visivo tra 2 milligrammi e la punta di una matita">
+              <line x1="16" y1="32" x2="128" y2="32" stroke="#94A3B8" stroke-width="10" stroke-linecap="butt" />
+              <polygon points="128,27 154,32 128,37" fill="#E2E8F0" />
+              <polygon points="145,30.2 154,32 145,33.8" fill="#F87171" />
+              <circle cx="196" cy="32" r="3" fill="#F87171" />
+              <text x="196" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#CBD5E1">2 mg ≈ punta matita</text>
+            </svg>
+          </div>
+
+          <div class="fentanyl-copy">
+            <div class="editorial-kicker" style="color: #FBBF24; margin-bottom: 8px;">
+              <span>ALLERTA MINISTERO DELL'ISTRUZIONE E DEL MERITO · PRESADIRETTA 2025</span>
+            </div>
+            <h3>Fentanyl: potenza letale microscopica</h3>
+            <p>
+              Oppioide sintetico da <strong>50 a 100 volte più potente della morfina</strong>. Anche una quantità
+              infinitesimale (spesso usata per tagliare clandestinamente altre sostanze all'insaputa dell'assuntore)
+              provoca un <strong>arresto respiratorio fulmineo</strong> per blocco dei centri cerebrali del respiro.
+            </p>
+            <p style="margin-bottom: 0;">
+              L'overdose da Fentanyl è contrastabile esclusivamente mediante intervento d'emergenza e
+              somministrazione tempestiva di dosi ripetute di <strong>Naloxone</strong>, l'antagonista salvavita
+              che spiazza l'oppioide dai recettori.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CAPITOLO 03 · ECONOMIA ITE — IL MERCATO ILLECITO & VALUE CHAIN -->
+    <section id="economia" class="section-block">
+      <div class="container">
+        <header class="chapter-header">
+          <div class="editorial-kicker">
+            <strong>Capitolo 03 · Economia ITE</strong>
+            <span aria-hidden="true">·</span>
+            <span>Dati UNODC &amp; UE</span>
+            <span aria-hidden="true">·</span>
+            <span>Value Chain Illecita</span>
+          </div>
+          <h2 class="chapter-title">Il Mercato Illecito &amp; Value Chain: logica aziendale del narcotraffico</h2>
+          <p class="chapter-lead">
+            Analizzato con gli strumenti dell'economia aziendale (ITE), il narcotraffico opera come una
+            multinazionale illegale ad altissima redditività, strutturata in fasi specializzate che separano
+            il profitto finanziario dal rischio penale.
+          </p>
+        </header>
+
+        <!-- Dati Macroeconomici UNODC & UE -->
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-number tabular">5,8%</div>
+            <h3 class="kpi-title">Popolazione mondiale (15–64 anni)</h3>
+            <p class="kpi-desc">
+              Circa <strong>296 milioni</strong> di consumatori globali secondo il rapporto UNODC: una base di
+              domanda ampia e spesso anelastica a causa della dipendenza.
+            </p>
+          </article>
+
+          <article class="kpi-card kpi-card--red">
+            <div class="kpi-number tabular">&gt; 650 Mld $</div>
+            <h3 class="kpi-title">Giro d'affari annuo stimato</h3>
+            <p class="kpi-desc">
+              Uno dei mercati illegali più redditizi su scala planetaria, con margini operativi superiori a
+              molte filiere industriali tradizionali.
+            </p>
+          </article>
+
+          <article class="kpi-card kpi-card--ink">
+            <div class="kpi-number tabular">Milioni</div>
+            <h3 class="kpi-title">Addetti lungo la filiera</h3>
+            <p class="kpi-desc">
+              Forza lavoro globale suddivisa tra coltivatori, chimici di sintesi, corrieri logistici, broker
+              marittimi e rete capillare di spaccio al dettaglio.
+            </p>
+          </article>
+        </div>
+
+        <!-- Value Chain Interattiva a 4 Fasi -->
+        <div>
+          <div class="vc-toolbar">
+            <h3 class="vc-heading">Le 4 fasi della Value Chain illecita (clicca ogni fase per espandere)</h3>
+            <button type="button" id="toggleAllValueChain" class="btn-secondary" style="min-height: 40px; padding: 8px 14px; font-size: 0.85rem;">
+              Espandi tutte le fasi
+            </button>
+          </div>
+
+          <div class="vc-list" id="valueChainList">
+            <!-- Fase 01 -->
+            <article class="vc-card is-expanded" data-vc-card>
+              <button type="button" class="vc-trigger" aria-expanded="true">
+                <div>
+                  <div class="vc-step-kicker">01 · PRODUZIONE</div>
+                  <h4 class="vc-step-title">Ande, Asia e Laboratori di sintesi</h4>
+                  <p class="vc-step-summary">Coltivazioni tradizionali e sintesi chimica a basso costo.</p>
+                </div>
+                <span class="vc-toggle-label">Chiudi −</span>
+              </button>
+              <div class="vc-panel">
+                <p>
+                  La fase iniziale combina agricoltura illegale ad alta concentrazione geografica (area andina per
+                  la coca, Sud-est e Sud-ovest asiatico per gli oppiacei) e laboratori clandestini di sintesi chimica.
+                  Con le droghe sintetiche come il Fentanyl, il modello produttivo si svincola dal clima e dai
+                  raccolti: bastano precursori chimici economici e piccoli laboratori per generare migliaia di dosi
+                  a costo marginale bassissimo.
+                </p>
+                <div class="vc-metric-note">Focus ITE: Costi diretti di produzione minimi rispetto al prezzo finale al dettaglio.</div>
+              </div>
+            </article>
+
+            <!-- Fase 02 -->
+            <article class="vc-card" data-vc-card>
+              <button type="button" class="vc-trigger" aria-expanded="false">
+                <div>
+                  <div class="vc-step-kicker">02 · LOGISTICA</div>
+                  <h4 class="vc-step-title">Porti e Cartelli</h4>
+                  <p class="vc-step-summary">Monopolio su hub marittimi europei e italiani ('Ndrangheta).</p>
+                </div>
+                <span class="vc-toggle-label">Dettagli +</span>
+              </button>
+              <div class="vc-panel">
+                <p>
+                  La movimentazione transnazionale sfrutta i grandi flussi del commercio globale via container
+                  attraverso gli hub portuali europei (Rotterdam, Anversa) e italiani (Gioia Tauro). Organizzazioni
+                  strutturate come la <strong>'Ndrangheta</strong> operano come broker all'ingrosso, gestendo accordi
+                  di cartello con i produttori sudamericani grazie a elevata affidabilità finanziaria e controllo
+                  territoriale dei varchi doganali.
+                </p>
+                <div class="vc-metric-note">Focus ITE: Barriere all'ingresso elevate; economizzazione su grandi volumi.</div>
+              </div>
+            </article>
+
+            <!-- Fase 03 -->
+            <article class="vc-card" data-vc-card>
+              <button type="button" class="vc-trigger" aria-expanded="false">
+                <div>
+                  <div class="vc-step-kicker">03 · RETAIL &amp; ASIMMETRIA DEL RISCHIO</div>
+                  <h4 class="vc-step-title">Spaccio territoriale e canali criptati</h4>
+                  <p class="vc-step-summary">I pusher rischiano le pene Art. 73; i vertici restano protetti.</p>
+                </div>
+                <span class="vc-toggle-label">Dettagli +</span>
+              </button>
+              <div class="vc-panel">
+                <p>
+                  L'ultimo miglio — nelle piazze di spaccio o via chat cifrate e dark web — presenta la massima
+                  <strong>asimmetria del rischio</strong>: l'esposizione alle pene detentive dell'Art. 73 D.P.R. 309/90
+                  ricade quasi interamente sui <em>pusher</em> intercambiabili alla base della piramide, mentre i
+                  vertici finanziari restano schermati. Inoltre, la dipendenza biologica genera una
+                  <strong>domanda anelastica</strong>: anche se i prezzi salgono, il consumatore dipendente riduce
+                  raramente la richiesta.
+                </p>
+                <div class="vc-metric-note">Focus ITE: Esternalizzazione del rischio penale e domanda rigida (anelastica).</div>
+              </div>
+            </article>
+
+            <!-- Fase 04 -->
+            <article class="vc-card vc-card--ink" data-vc-card>
+              <button type="button" class="vc-trigger" aria-expanded="false">
+                <div>
+                  <div class="vc-step-kicker">04 · RICICLAGGIO</div>
+                  <h4 class="vc-step-title">Economia Legale</h4>
+                  <p class="vc-step-summary">Reinvestimento dei profitti in imprese, immobili e finanza.</p>
+                </div>
+                <span class="vc-toggle-label">Dettagli +</span>
+              </button>
+              <div class="vc-panel">
+                <p>
+                  L'enorme massa di contante generata dallo spaccio deve essere reintrodotta nel circuito legale
+                  attraverso società schermo, acquisizione di immobili, attività commerciali ad alto flusso di
+                  cassa (ristorazione, edilizia, logistica) e veicoli finanziari esteri. Questo inquina l'economia
+                  reale: le imprese finanziate con capitali illeciti non hanno costi del credito e distorcono la
+                  concorrenza leale sul mercato.
+                </p>
+                <div class="vc-metric-note">Focus ITE: Alterazione della concorrenza e infiltrazione nel tessuto produttivo.</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CAPITOLO 04 · DIRITTO COMPARATO — ITALIA VS. OLANDA & POSIZIONE CIVICA -->
+    <section id="comparato" class="section-block">
+      <div class="container">
+        <header class="chapter-header">
+          <div class="editorial-kicker">
+            <strong>Capitolo 04 · Diritto Comparato</strong>
+            <span aria-hidden="true">·</span>
+            <span>Politiche pubbliche a confronto</span>
+            <span aria-hidden="true">·</span>
+            <span>Art. 32 Costituzione</span>
+          </div>
+          <h2 class="chapter-title">Modello Italiano vs. Modello Olandese &amp; Posizione Civica</h2>
+          <p class="chapter-lead">
+            Due risposte giuridiche diverse allo stesso fenomeno sociale: il proibizionismo sanzionatorio
+            italiano e la tolleranza regolamentata olandese, valutati alla luce dei loro effetti concreti
+            sulla filiera criminale e sulla salute pubblica.
+          </p>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Vista confronto diritto comparato">
+          <button type="button" class="filter-btn" data-compare-view="both" aria-pressed="true">Vista affiancata</button>
+          <button type="button" class="filter-btn" data-compare-view="it" aria-pressed="false">Focus Modello Italiano</button>
+          <button type="button" class="filter-btn" data-compare-view="nl" aria-pressed="false">Focus Modello Olandese</button>
+        </div>
+
+        <div class="compare-grid is-split" id="compareGrid">
+          <article class="model-card" data-model="it">
+            <div class="model-kicker">PROIBIZIONISMO</div>
+            <h3 class="model-title">Modello Italiano</h3>
+            <div class="prose-list">
+              <div class="prose-item">
+                <h3>Divieto totale</h3>
+                <p>Nessuna distinzione legale per la vendita al dettaglio: ogni cessione di sostanze tabellate resta penalmente illecita.</p>
+              </div>
+              <div class="prose-item">
+                <h3>Sanzioni differenziate</h3>
+                <p>Pene detentive severe per spaccio e associazione (Artt. 73–74) e ritiro di patente e passaporto per uso personale (Art. 75).</p>
+              </div>
+              <div class="prose-item">
+                <h3>Obiettivo istituzionale</h3>
+                <p>Tutela preventiva della salute pubblica, contrasto alla normalizzazione del consumo e repressione delle organizzazioni criminali.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="model-card model-card--nl" data-model="nl">
+            <div class="model-kicker">TOLLERANZA REGOLATA</div>
+            <h3 class="model-title">Modello Olandese</h3>
+            <div class="prose-list">
+              <div class="prose-item">
+                <h3>Separazione dei mercati</h3>
+                <p>Distinzione netta tra droghe leggere e droghe pesanti per evitare che il consumatore entri in contatto con circuiti ad alto rischio.</p>
+              </div>
+              <div class="prose-item">
+                <h3>Coffee-shop fino a 5 g</h3>
+                <p>Vendita tollerata e regolamentata di derivati della cannabis fino a un massimo di 5 grammi ai soli maggiorenni.</p>
+              </div>
+              <div class="prose-item">
+                <h3>Riduzione del danno &amp; Limite a monte</h3>
+                <p>Controllo qualità e prevenzione sanitaria mirata, ma con un limite strutturale: la fornitura all'ingrosso ai coffee-shop resta illegale (<em>backdoor problem</em>).</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Box Finale: Posizione Civica del Gruppo 4C ITE -->
+        <div class="civic-box">
+          <div class="civic-banner">
+            <div class="civic-banner-kicker">POSIZIONE CIVICA DEL GRUPPO 4C ITE</div>
+            <p class="civic-quote">«Nessuna politica funziona senza educazione scientifica e responsabilità individuale.»</p>
+          </div>
+
+          <div class="civic-body">
+            <div class="prose-list">
+              <div class="prose-item">
+                <h3>Limiti della tolleranza</h3>
+                <p>La vendita regolamentata nei coffee-shop non elimina il crimine organizzato se tutta la filiera produttiva e logistica a monte resta clandestina.</p>
+              </div>
+              <div class="prose-item">
+                <h3>Forza della prevenzione</h3>
+                <p>Informare sui rischi reali — biologici, clinici e penali — disinnesca la domanda alla radice prima che intervenga la dipendenza.</p>
+              </div>
+              <div class="prose-item">
+                <h3>La nostra scelta</h3>
+                <p>Legalità, prevenzione scolastica basata sulle evidenze scientifiche e tutela attiva della salute individuale e collettiva.</p>
+              </div>
+            </div>
+
+            <aside class="art32-card">
+              <div>
+                <div class="editorial-kicker" style="margin-bottom: 8px;">
+                  <strong>Costituzione della Repubblica Italiana</strong>
+                </div>
+                <h4 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 8px;">Articolo 32</h4>
+                <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;">
+                  «La Repubblica tutela la salute come fondamentale diritto dell'individuo e interesse della collettività,
+                  e garantisce cure gratuite agli indigenti.»
+                </p>
+              </div>
+              <div class="art32-motto">
+                «La vera libertà non ha bisogno di sostanze.»
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CAPITOLO 05 · GIOCO INTERATTIVO A DUE MODALITÀ -->
+    <section id="sfida" class="section-block">
+      <div class="container">
+        <header class="chapter-header">
+          <div class="editorial-kicker">
+            <strong>Capitolo 05 · Laboratorio Interattivo</strong>
+            <span aria-hidden="true">·</span>
+            <span>Due modalità operative</span>
+            <span aria-hidden="true">·</span>
+            <span>Economia ITE, Sanità &amp; Diritto</span>
+          </div>
+          <h2 class="chapter-title">Simulatore Value Chain &amp; Confronto Rischio/Soglie</h2>
+          <p class="chapter-lead">
+            Esplora in tempo reale come si distribuiscono profitti, rischi penali e flussi di riciclaggio
+            lungo la filiera illecita oppure confronta le soglie sanitarie del Fentanyl e le conseguenze giuridiche del D.P.R. 309/90.
+          </p>
+        </header>
+
+        <div class="lab-shell">
+          <div class="mode-switcher" role="tablist" aria-label="Modalità del gioco interattivo">
+            <button
+              type="button"
+              role="tab"
+              id="tabModeValueChain"
+              class="mode-tab-btn"
+              aria-selected="true"
+              aria-controls="panelValueChain"
+              data-lab-mode="valuechain"
+            >
+              1 · Simulatore Value Chain Illecita
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tabModeThresholds"
+              class="mode-tab-btn"
+              aria-selected="false"
+              aria-controls="panelThresholds"
+              data-lab-mode="thresholds"
+            >
+              2 · Confronto Rischio &amp; Soglie
+            </button>
+          </div>
+
+          <!-- MODALITÀ 1: SIMULATORE VALUE CHAIN ILLECITA -->
+          <div id="panelValueChain" class="mode-panel is-active" role="tabpanel" aria-labelledby="tabModeValueChain">
+            <div class="sim-stages-grid" role="group" aria-label="Seleziona la tappa della Value Chain">
+              <button type="button" class="sim-stage-btn is-active" data-sim-stage="0">
+                <span class="sim-stage-num">TAPPA 01</span>
+                <span class="sim-stage-name">Produzione</span>
+                <span class="sim-stage-tag">Ande, Asia &amp; Lab sintetici</span>
+              </button>
+              <button type="button" class="sim-stage-btn" data-sim-stage="1">
+                <span class="sim-stage-num">TAPPA 02</span>
+                <span class="sim-stage-name">Logistica</span>
+                <span class="sim-stage-tag">Porti &amp; Cartelli ('Ndrangheta)</span>
+              </button>
+              <button type="button" class="sim-stage-btn" data-sim-stage="2">
+                <span class="sim-stage-num">TAPPA 03</span>
+                <span class="sim-stage-name">Retail &amp; Asimmetria</span>
+                <span class="sim-stage-tag">Spaccio &amp; rischio Art. 73</span>
+              </button>
+              <button type="button" class="sim-stage-btn" data-sim-stage="3">
+                <span class="sim-stage-num">TAPPA 04</span>
+                <span class="sim-stage-name">Riciclaggio</span>
+                <span class="sim-stage-tag">Economia legale &amp; finanza</span>
+              </button>
+            </div>
+
+            <div class="sim-workspace">
+              <div class="sim-meters-card" aria-live="polite">
+                <div class="editorial-kicker">
+                  <strong>INDICATORI DINAMICI DI FILIERA</strong>
+                  <span aria-hidden="true">·</span>
+                  <span id="simStageBadge" class="tabular">Fase 1 / 4</span>
+                </div>
+
+                <div class="meter-row">
+                  <div class="meter-head">
+                    <span class="meter-label">Valore &amp; Profitto accumulato</span>
+                    <span class="meter-val tabular" id="simProfitVal">15%</span>
+                  </div>
+                  <div class="meter-track" aria-hidden="true">
+                    <div class="meter-fill meter-fill--profit" id="simProfitBar" style="width: 15%;"></div>
+                  </div>
+                  <p class="meter-hint" id="simProfitHint"></p>
+                </div>
+
+                <div class="meter-row">
+                  <div class="meter-head">
+                    <span class="meter-label">Rischio penale diretto (esposizione sul campo)</span>
+                    <span class="meter-val tabular" id="simRiskVal" style="color: var(--accent-red);">20%</span>
+                  </div>
+                  <div class="meter-track" aria-hidden="true">
+                    <div class="meter-fill meter-fill--risk" id="simRiskBar" style="width: 20%;"></div>
+                  </div>
+                  <p class="meter-hint" id="simRiskHint"></p>
+                </div>
+
+                <div class="meter-row">
+                  <div class="meter-head">
+                    <span class="meter-label">Riciclaggio nell'economia legale</span>
+                    <span class="meter-val tabular" id="simLaunderVal">5%</span>
+                  </div>
+                  <div class="meter-track" aria-hidden="true">
+                    <div class="meter-fill meter-fill--launder" id="simLaunderBar" style="width: 5%;"></div>
+                  </div>
+                  <p class="meter-hint" id="simLaunderHint"></p>
+                </div>
+              </div>
+
+              <div class="sim-detail-card" aria-live="polite">
+                <div>
+                  <div class="sim-detail-kicker" id="simDetailKicker">01 · PRODUZIONE · COSTO MARGINALE BASSO</div>
+                  <h3 class="sim-detail-title" id="simDetailTitle"></h3>
+                  <p class="sim-detail-body" id="simDetailBody"></p>
+                </div>
+
+                <div class="sim-asymmetry-box" id="simAsymmetryBox"></div>
+
+                <div class="sim-controls">
+                  <button type="button" id="simPrevBtn" class="btn-secondary" style="min-height: 42px; padding: 8px 16px;">← Precedente</button>
+                  <button type="button" id="simNextBtn" class="btn-primary" style="min-height: 42px; padding: 8px 18px;">Tappa successiva →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODALITÀ 2: CONFRONTO RISCHIO & SOGLIE -->
+          <div id="panelThresholds" class="mode-panel" role="tabpanel" aria-labelledby="tabModeThresholds">
+            <div class="comp-split">
+              <!-- Selettore Sanitario: Fentanyl 2 mg vs Morfina & Naloxone -->
+              <section class="comp-box" aria-label="Confronto tossicologico Fentanyl e Morfina">
+                <div class="comp-box-head">
+                  <div class="comp-box-kicker">SOGLIE SANITARIE · ALLERTA MIM &amp; PRESADIRETTA</div>
+                  <h3 class="comp-box-title">Fentanyl (2 mg DL50) vs. Morfina &amp; Naloxone</h3>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="Seleziona scenario clinico">
+                  <button type="button" class="filter-btn" data-tox-preset="morfina" aria-pressed="false">Morfina (Base 1x)</button>
+                  <button type="button" class="filter-btn" data-tox-preset="fentanyl" aria-pressed="true">Fentanyl (2 mg DL50)</button>
+                  <button type="button" class="filter-btn" data-tox-preset="naloxone" aria-pressed="false">Intervento Naloxone</button>
+                </div>
+
+                <div class="dose-slider-panel">
+                  <div class="dose-slider-top">
+                    <label for="fentanylDoseRange" style="font-weight: 600; font-size: 0.92rem;">Simula quantità di Fentanyl assunta:</label>
+                    <span class="dose-readout tabular" id="doseReadout">2,0 mg</span>
+                  </div>
+                  <input
+                    type="range"
+                    id="fentanylDoseRange"
+                    class="dose-range"
+                    min="0.5"
+                    max="6.0"
+                    step="0.5"
+                    value="2.0"
+                  />
+                  <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted);">
+                    <span>0,5 mg</span>
+                    <span>2,0 mg (DL50 · Punta matita)</span>
+                    <span>6,0 mg</span>
+                  </div>
+                </div>
+
+                <div class="potency-bars">
+                  <div class="meter-row">
+                    <div class="meter-head">
+                      <span class="meter-label">Potenza analgesica/depressiva relativa</span>
+                      <span class="meter-val tabular" id="toxPotencyVal">50–100x morfina</span>
+                    </div>
+                    <div class="meter-track" aria-hidden="true">
+                      <div class="meter-fill meter-fill--risk" id="toxPotencyBar" style="width: 96%;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dose-status-card is-lethal" id="toxStatusCard" aria-live="polite">
+                  <strong class="mono" id="toxStatusTitle" style="font-size: 0.84rem; display: block; margin-bottom: 6px;">SOGLIA LETALE MEDIA RAGGIUNTA (2 mg DL50)</strong>
+                  <p id="toxStatusDesc" style="font-size: 0.92rem; line-height: 1.55; margin: 0;">
+                    Pari alla punta di una matita: blocca i centri cerebrali del respiro causando arresto respiratorio fulmineo.
+                    Richiede somministrazione immediata e ripetuta dell'antidoto Naloxone.
+                  </p>
+                </div>
+              </section>
+
+              <!-- Selettore Giuridico: Art. 75 vs Artt. 73-74 -->
+              <section class="comp-box comp-box--law" aria-label="Confronto soglie normative D.P.R. 309/90">
+                <div class="comp-box-head">
+                  <div class="comp-box-kicker">SOGLIE GIURIDICHE · D.P.R. 9 OTTOBRE 1990, N. 309</div>
+                  <h3 class="comp-box-title">Uso Personale (Art. 75) vs. Traffico &amp; Associazione (Artt. 73–74)</h3>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="Seleziona condotta giuridica">
+                  <button type="button" class="filter-btn" data-law-case="art75" aria-pressed="true">Uso Personale · Art. 75</button>
+                  <button type="button" class="filter-btn" data-law-case="art73" aria-pressed="false">Spaccio / Cessione · Art. 73</button>
+                  <button type="button" class="filter-btn" data-law-case="art74" aria-pressed="false">Associazione (3+) · Art. 74</button>
+                </div>
+
+                <div class="law-outcome-card" id="lawOutcomeCard" aria-live="polite">
+                  <div>
+                    <div class="mono" id="lawBadge" style="font-size: 0.78rem; font-weight: 700; color: var(--accent-blue); margin-bottom: 4px;">ILLECITO AMMINISTRATIVO · ART. 75</div>
+                    <h4 id="lawTitle" style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700;">Detenzione per uso esclusivamente personale</h4>
+                    <p id="lawSummary" style="margin-top: 8px; font-size: 0.94rem; color: var(--text-secondary); line-height: 1.6;">
+                      Non comporta un procedimento penale né reclusione, ma attiva il procedimento amministrativo presso la Prefettura (N.O.T.) e l'invio informativo ai servizi territoriali Ser.D.
+                    </p>
+                  </div>
+
+                  <div class="law-outcome-grid">
+                    <div>
+                      <div class="law-fact-label">SANZIONE PRINCIPALE</div>
+                      <div class="law-fact-val" id="lawSanction">Sospensione patente, passaporto e porto d'armi (1–36 mesi)</div>
+                    </div>
+                    <div>
+                      <div class="law-fact-label">PARALLELO FILM / REALTÀ</div>
+                      <div class="law-fact-val" id="lawParallel">Consumatore finale — nessun reato di spaccio, ma limitazione delle libertà civili</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sim-asymmetry-box">
+                  <strong>Nota didattica 4C ITE:</strong> il passaggio dalla detenzione personale (Art. 75) alla cessione a terzi o alla partecipazione a un gruppo organizzato di 3 o più persone (Art. 74, come la banda di <em>«Smetto quando voglio»</em>) trasforma la posizione giuridica in reato penale grave con reclusione da 6 a 20 anni.
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text-primary);">Osservatorio 4C ITE</strong>
+        <span aria-hidden="true"> · </span>
+        <span>Dossier Civico N. 04 · A.S. 2026/27 · Prof.ssa Aquini</span>
+        <span aria-hidden="true"> · </span>
+        <span>Simone Alfrandi, Roberto Bottani, Mattia Caselli, Welid Mohamed Said</span>
+      </div>
+      <a href="#copertina" class="footer-back-top">Torna all'inizio ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. MODALITÀ PROIEZIONE (LIM / Contrasto & Dimensioni)
+      --------------------------------------------------------- */
+      var htmlEl = document.documentElement;
+      var projectionBtn = document.getElementById('projectionToggle');
+      var projectionLabel = document.getElementById('projectionLabel');
+
+      function setProjectionMode(enabled) {
+        if (enabled) {
+          htmlEl.classList.add('projection-mode');
+          projectionBtn.setAttribute('aria-pressed', 'true');
+          projectionLabel.textContent = 'Proiezione: Attiva';
+        } else {
+          htmlEl.classList.remove('projection-mode');
+          projectionBtn.setAttribute('aria-pressed', 'false');
+          projectionLabel.textContent = 'Modalità Proiezione';
+        }
+        try {
+          localStorage.setItem('osservatorio4c_projection', enabled ? '1' : '0');
+        } catch (e) {
+          /* Ignore storage restrictions in private contexts */
+        }
+      }
+
+      try {
+        if (localStorage.getItem('osservatorio4c_projection') === '1') {
+          setProjectionMode(true);
+        }
+      } catch (e) {}
+
+      projectionBtn.addEventListener('click', function () {
+        var next = !htmlEl.classList.contains('projection-mode');
+        setProjectionMode(next);
+      });
+
+      /* ---------------------------------------------------------
+         2. MENU MOBILE & PROGRESS BAR DI LETTURA
+      --------------------------------------------------------- */
+      var mobileMenuBtn = document.getElementById('mobileMenuToggle');
+      var mobileDrawer = document.getElementById('mobileDrawer');
+      var progressFill = document.getElementById('readingProgressFill');
+      var navLinks = document.querySelectorAll('.desktop-nav .nav-link');
+      var sections = ['diritto', 'sanita', 'economia', 'comparato', 'sfida']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      function closeMobileDrawer() {
+        mobileDrawer.classList.remove('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      mobileMenuBtn.addEventListener('click', function () {
+        var isOpen = mobileDrawer.classList.toggle('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMobileDrawer);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeMobileDrawer();
+        }
+      });
+
+      function updateScrollUI() {
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+        progressFill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+
+        var activeId = '';
+        var offset = 140;
+        for (var i = 0; i < sections.length; i++) {
+          var rect = sections[i].getBoundingClientRect();
+          if (rect.top <= offset) {
+            activeId = sections[i].id;
+          }
+        }
+        navLinks.forEach(function (link) {
+          if (link.getAttribute('data-nav') === activeId) {
+            link.classList.add('is-active');
+          } else {
+            link.classList.remove('is-active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* ---------------------------------------------------------
+         3. CAPITOLO 01 — FILTRO INTERATTIVO RADAR DPR 309/90
+      --------------------------------------------------------- */
+      var normButtons = document.querySelectorAll('[data-norm-filter]');
+      var normRows = document.querySelectorAll('[data-norm-row]');
+      var normDetailText = document.getElementById('normDetailText');
+
+      var normDetails = {
+        all: 'Il Testo Unico distingue nettamente tra la sfera penale (produzione, traffico, cessione e associazione criminale, Artt. 73 e 74), la sfera amministrativa (detenzione per uso esclusivamente personale, Art. 75) e il presidio sanitario e preventivo affidato a scuola e Ser.D. Seleziona un filtro sopra per approfondire ogni singolo dispositivo.',
+        tabella1: 'Tabella I (Artt. 13–14 D.P.R. 309/90): comprende oppioidi, cocaina, amfetamine, Fentanyl e analoghi sintetici. L’impiego medico di oppioidi analgesici è ammesso solo tramite ricetta non ripetibile sotto stretto controllo sanitario; ogni altro utilizzo o cessione è vietato.',
+        'art73-74': 'Artt. 73 e 74: l’Art. 73 sanziona produzione, traffico e spaccio illecito; l’Art. 74 aggrava drasticamente la pena quando 3 o più persone si associano stabilmente allo scopo di commettere più delitti di traffico (reclusione da 6 a 20 anni, e oltre 20 anni per capi e promotori).',
+        art75: 'Art. 75: chi importa, acquista o detiene sostanze per uso esclusivamente personale non subisce un processo penale ma sanzioni amministrative pesanti: sospensione da 1 mese a 1 anno (fino a 3 anni per droghe di Tabella I) di patente, passaporto e carta d’identità valida per l’espatrio.',
+        serd: 'Nota MIM 2025 e Ser.D.: la prevenzione scolastica informa sui rischi reali prima dell’esposizione; i Servizi per le Dipendenze (Ser.D.) delle ASL garantiscono accesso gratuito, anonimo e multidisciplinare (medico, psicologico e sociale) per il recupero.'
+      };
+
+      normButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-norm-filter');
+          normButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          normRows.forEach(function (row) {
+            var key = row.getAttribute('data-norm-row');
+            if (filter === 'all' || key === filter) {
+              row.classList.remove('is-hidden');
+            } else {
+              row.classList.add('is-hidden');
+            }
+          });
+          normDetailText.textContent = normDetails[filter] || normDetails.all;
+        });
+      });
+
+      /* ---------------------------------------------------------
+         4. CAPITOLO 03 — VALUE CHAIN ESPANDIBILE
+      --------------------------------------------------------- */
+      var vcCards = document.querySelectorAll('[data-vc-card]');
+      var toggleAllVcBtn = document.getElementById('toggleAllValueChain');
+
+      function setVcCardState(card, expanded) {
+        var trigger = card.querySelector('.vc-trigger');
+        var label = card.querySelector('.vc-toggle-label');
+        if (expanded) {
+          card.classList.add('is-expanded');
+          trigger.setAttribute('aria-expanded', 'true');
+          label.textContent = 'Chiudi −';
+        } else {
+          card.classList.remove('is-expanded');
+          trigger.setAttribute('aria-expanded', 'false');
+          label.textContent = 'Dettagli +';
+        }
+      }
+
+      function syncToggleAllLabel() {
+        var expandedCount = 0;
+        vcCards.forEach(function (c) {
+          if (c.classList.contains('is-expanded')) expandedCount++;
+        });
+        toggleAllVcBtn.textContent = expandedCount === vcCards.length ? 'Comprimi tutte le fasi' : 'Espandi tutte le fasi';
+      }
+
+      vcCards.forEach(function (card) {
+        var trigger = card.querySelector('.vc-trigger');
+        trigger.addEventListener('click', function () {
+          var next = !card.classList.contains('is-expanded');
+          setVcCardState(card, next);
+          syncToggleAllLabel();
+        });
+      });
+
+      toggleAllVcBtn.addEventListener('click', function () {
+        var allOpen = Array.prototype.every.call(vcCards, function (c) {
+          return c.classList.contains('is-expanded');
+        });
+        vcCards.forEach(function (c) {
+          setVcCardState(c, !allOpen);
+        });
+        syncToggleAllLabel();
+      });
+      syncToggleAllLabel();
+
+      /* ---------------------------------------------------------
+         5. CAPITOLO 04 — CONFRONTO ITALIA VS OLANDA
+      --------------------------------------------------------- */
+      var compareBtns = document.querySelectorAll('[data-compare-view]');
+      var compareGrid = document.getElementById('compareGrid');
+      var modelCards = document.querySelectorAll('[data-model]');
+
+      compareBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var view = btn.getAttribute('data-compare-view');
+          compareBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          if (view === 'both') {
+            compareGrid.classList.add('is-split');
+          } else {
+            compareGrid.classList.remove('is-split');
+          }
+          modelCards.forEach(function (card) {
+            var model = card.getAttribute('data-model');
+            if (view === 'both' || view === model) {
+              card.classList.remove('is-hidden');
+            } else {
+              card.classList.add('is-hidden');
+            }
+          });
+        });
+      });
+
+      /* ---------------------------------------------------------
+         6. CAPITOLO 05 — GIOCO INTERATTIVO A DUE MODALITÀ
+      --------------------------------------------------------- */
+      var modeButtons = document.querySelectorAll('[data-lab-mode]');
+      var panelValueChain = document.getElementById('panelValueChain');
+      var panelThresholds = document.getElementById('panelThresholds');
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-lab-mode');
+          modeButtons.forEach(function (b) {
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          });
+          if (mode === 'valuechain') {
+            panelValueChain.classList.add('is-active');
+            panelThresholds.classList.remove('is-active');
+          } else {
+            panelValueChain.classList.remove('is-active');
+            panelThresholds.classList.add('is-active');
+          }
+        });
+      });
+
+      /* Modalità 1: Simulatore Value Chain Illecita */
+      var simStages = [
+        {
+          kicker: '01 · PRODUZIONE · ANDES, ASIA & LAB SINTETICI',
+          title: 'Coltivazioni tradizionali e sintesi chimica a basso costo',
+          body: 'Alla fonte il costo di produzione è minimo: nelle aree andine e asiatiche o nei laboratori clandestini di sintesi (Fentanyl), una dose nasce con costi marginali irrisori rispetto al prezzo finale di strada.',
+          asymmetry: 'Chi incassa vs. Chi rischia: i produttori chimici operano in aree geografiche remote o laboratori schermati, mantenendo bassissima esposizione giudiziaria in Italia.',
+          profit: 15,
+          profitHint: 'Costo di partenza basso; il margine lordo inizia a formarsi con la trasformazione chimica.',
+          risk: 20,
+          riskHint: 'Rischio penale diretto in Italia ancora contenuto (fase estera/occulta).',
+          launder: 5,
+          launderHint: 'Flussi di cassa limitati all’acquisto dei precursori chimici e manodopera locale.'
+        },
+        {
+          kicker: '02 · LOGISTICA · PORTI & CARTELLI',
+          title: 'Controllo degli hub marittimi europei e italiani',
+          body: 'I grandi carichi viaggiano nei container verso hub come Rotterdam, Anversa e Gioia Tauro. Organizzazioni strutturate come la ’Ndrangheta agiscono da broker all’ingrosso con logiche di cartello.',
+          asymmetry: 'Chi incassa vs. Chi rischia: il valore del carico cresce esponenzialmente con il passaggio delle frontiere; il rischio operativo è delegato a corrieri e trasportatori.',
+          profit: 48,
+          profitHint: 'Forte salto di valore all’ingrosso grazie alle barriere all’ingresso logistiche.',
+          risk: 42,
+          riskHint: 'Rischio sequestro doganale alto, ma i mandanti finanziari restano distanti dalla merce.',
+          launder: 18,
+          launderHint: 'Utilizzo di società di spedizioni, import-export e conti di compensazione.'
+        },
+        {
+          kicker: '03 · RETAIL & ASIMMETRIA DEL RISCHIO · SPACCIO',
+          title: 'Spaccio territoriale, chat cifrate e domanda anelastica',
+          body: 'Nella vendita al dettaglio si concentra il massimo ricarico di prezzo, alimentato da una domanda resa rigida (anelastica) dalla dipendenza. È qui che scatta il picco di arresti ex Art. 73 D.P.R. 309/90.',
+          asymmetry: 'Asimmetria del rischio: i pusher su strada assorbono quasi tutto il rischio penale diretto (95%), mentre i vertici della filiera incassano senza esporsi fisicamente.',
+          profit: 86,
+          profitHint: 'Frazionamento in micro-dosi che moltiplica i ricavi sul mercato da oltre 650 Mld $.',
+          risk: 95,
+          riskHint: 'Picco massimo: i pusher al dettaglio rispondono direttamente delle pene detentive (Art. 73).',
+          launder: 38,
+          launderHint: 'Accumulo rapido di denaro contante da convertire e spostare verso i livelli superiori.'
+        },
+        {
+          kicker: '04 · RICICLAGGIO · INFILTRAZIONE NELL’ECONOMIA LEGALE',
+          title: 'Reinvestimento dei profitti in imprese, immobili e finanza',
+          body: 'I capitali illeciti rientrano nel circuito legale acquistando immobili, locali, imprese edili e quote finanziarie. Le aziende finanziate dal riciclaggio falsano la concorrenza leale sul mercato.',
+          asymmetry: 'Esito economico ITE: chi controlla l’ultimo anello ottiene il 100% del rendimento patrimoniale con un’esposizione di strada minima (15%), inquinando l’economia reale.',
+          profit: 100,
+          profitHint: 'Consolidamento patrimoniale completo in asset immobiliari, commerciali e finanziari.',
+          risk: 15,
+          riskHint: 'Rischio penale diretto di strada azzerato; restano solo eventuali indagini antiriciclaggio.',
+          launder: 94,
+          launderHint: 'Massima integrazione nei bilanci legali tramite prestanome e società schermo.'
+        }
+      ];
+
+      var simStageIndex = 0;
+      var simStageBtns = document.querySelectorAll('[data-sim-stage]');
+      var simStageBadge = document.getElementById('simStageBadge');
+      var simProfitVal = document.getElementById('simProfitVal');
+      var simProfitBar = document.getElementById('simProfitBar');
+      var simProfitHint = document.getElementById('simProfitHint');
+      var simRiskVal = document.getElementById('simRiskVal');
+      var simRiskBar = document.getElementById('simRiskBar');
+      var simRiskHint = document.getElementById('simRiskHint');
+      var simLaunderVal = document.getElementById('simLaunderVal');
+      var simLaunderBar = document.getElementById('simLaunderBar');
+      var simLaunderHint = document.getElementById('simLaunderHint');
+      var simDetailKicker = document.getElementById('simDetailKicker');
+      var simDetailTitle = document.getElementById('simDetailTitle');
+      var simDetailBody = document.getElementById('simDetailBody');
+      var simAsymmetryBox = document.getElementById('simAsymmetryBox');
+      var simPrevBtn = document.getElementById('simPrevBtn');
+      var simNextBtn = document.getElementById('simNextBtn');
+
+      function renderSimStage(idx) {
+        simStageIndex = idx;
+        var s = simStages[idx];
+
+        simStageBtns.forEach(function (btn, i) {
+          btn.classList.toggle('is-active', i === idx);
+        });
+
+        simStageBadge.textContent = 'Fase ' + (idx + 1) + ' / ' + simStages.length;
+        simProfitVal.textContent = s.profit + '%';
+        simProfitBar.style.width = s.profit + '%';
+        simProfitHint.textContent = s.profitHint;
+
+        simRiskVal.textContent = s.risk + '%';
+        simRiskBar.style.width = s.risk + '%';
+        simRiskHint.textContent = s.riskHint;
+
+        simLaunderVal.textContent = s.launder + '%';
+        simLaunderBar.style.width = s.launder + '%';
+        simLaunderHint.textContent = s.launderHint;
+
+        simDetailKicker.textContent = s.kicker;
+        simDetailTitle.textContent = s.title;
+        simDetailBody.textContent = s.body;
+        simAsymmetryBox.textContent = s.asymmetry;
+
+        simPrevBtn.disabled = idx === 0;
+        simPrevBtn.style.opacity = idx === 0 ? '0.45' : '1';
+        simNextBtn.textContent = idx === simStages.length - 1 ? 'Torna alla Tappa 01 ↺' : 'Tappa successiva →';
+      }
+
+      simStageBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderSimStage(parseInt(btn.getAttribute('data-sim-stage'), 10));
+        });
+      });
+
+      simPrevBtn.addEventListener('click', function () {
+        if (simStageIndex > 0) renderSimStage(simStageIndex - 1);
+      });
+
+      simNextBtn.addEventListener('click', function () {
+        if (simStageIndex < simStages.length - 1) {
+          renderSimStage(simStageIndex + 1);
+        } else {
+          renderSimStage(0);
+        }
+      });
+
+      renderSimStage(0);
+
+      /* Modalità 2A: Confronto Sanitario Fentanyl vs Morfina & Naloxone */
+      var toxPresetBtns = document.querySelectorAll('[data-tox-preset]');
+      var doseRange = document.getElementById('fentanylDoseRange');
+      var doseReadout = document.getElementById('doseReadout');
+      var toxPotencyVal = document.getElementById('toxPotencyVal');
+      var toxPotencyBar = document.getElementById('toxPotencyBar');
+      var toxStatusCard = document.getElementById('toxStatusCard');
+      var toxStatusTitle = document.getElementById('toxStatusTitle');
+      var toxStatusDesc = document.getElementById('toxStatusDesc');
+
+      var activeToxPreset = 'fentanyl';
+
+      function updateToxUI() {
+        var dose = parseFloat(doseRange.value);
+        doseReadout.textContent = dose.toFixed(1).replace('.', ',') + ' mg';
+
+        toxStatusCard.classList.remove('is-lethal', 'is-antidote');
+
+        if (activeToxPreset === 'morfina') {
+          toxPotencyVal.textContent = '1x (riferimento base)';
+          toxPotencyBar.style.width = '12%';
+          toxPotencyBar.style.backgroundColor = 'var(--accent-blue)';
+          toxStatusTitle.textContent = 'MORFINA · POTENZA DI RIFERIMENTO (1x)';
+          toxStatusDesc.textContent = 'Analgesico oppioide naturale impiegato sotto stretto controllo ospedaliero. Per raggiungere la tossicità di 2 mg di Fentanyl occorrerebbe una dose da 50 a 100 volte superiore (100–200 mg).';
+          return;
+        }
+
+        if (activeToxPreset === 'naloxone') {
+          toxPotencyVal.textContent = 'Antagonista salvavita';
+          toxPotencyBar.style.width = '100%';
+          toxPotencyBar.style.backgroundColor = 'var(--accent-blue)';
+          toxStatusCard.classList.add('is-antidote');
+          toxStatusTitle.textContent = 'INTERVENTO D’EMERGENZA · NALOXONE';
+          toxStatusDesc.textContent = 'L’antidoto spiazza il Fentanyl dai recettori cerebrali riattivando il respiro. Vista l’elevatissima potenza dell’oppioide (dose simulata: ' + dose.toFixed(1).replace('.', ',') + ' mg), possono servire più somministrazioni ripetute in attesa del 118.';
+          return;
+        }
+
+        toxPotencyVal.textContent = '50–100x morfina';
+        toxPotencyBar.style.backgroundColor = 'var(--accent-red)';
+        toxPotencyBar.style.width = Math.min(100, Math.round((dose / 3) * 100)) + '%';
+
+        if (dose >= 2.0) {
+          toxStatusCard.classList.add('is-lethal');
+          if (dose === 2.0) {
+            toxStatusTitle.textContent = 'SOGLIA LETALE MEDIA RAGGIUNTA (2,0 mg DL50)';
+            toxStatusDesc.textContent = 'Pari alla punta di una matita: provoca arresto respiratorio fulmineo per blocco dei centri bulbari del respiro. Contrastabile solo con somministrazione tempestiva di Naloxone.';
+          } else {
+            toxStatusTitle.textContent = 'SOVRADOSAGGIO CRITICO (' + dose.toFixed(1).replace('.', ',') + ' mg — oltre la DL50)';
+            toxStatusDesc.textContent = 'Quantità pari a ' + (dose / 2).toFixed(1).replace('.', ',') + 'x la dose letale media: rischio immediato di arresto respiratorio irreversibile senza dosi ripetute di Naloxone.';
+          }
+        } else {
+          toxStatusTitle.textContent = 'DOSE INFERIORE A 2 mg — RISCHIO ELEVATO DI TAGLIO OCCULTO';
+          toxStatusDesc.textContent = 'Anche sotto i 2 mg (0,5–1,5 mg) la potenza 50–100x rispetto alla morfina può indurre depressione respiratoria grave, soprattutto in soggetti senza tolleranza o in policonsumo.';
+        }
+      }
+
+      toxPresetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeToxPreset = btn.getAttribute('data-tox-preset');
+          toxPresetBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          if (activeToxPreset === 'fentanyl' && parseFloat(doseRange.value) < 2.0) {
+            doseRange.value = '2.0';
+          }
+          updateToxUI();
+        });
+      });
+
+      doseRange.addEventListener('input', function () {
+        if (activeToxPreset === 'morfina') {
+          activeToxPreset = 'fentanyl';
+          toxPresetBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b.getAttribute('data-tox-preset') === 'fentanyl' ? 'true' : 'false');
+          });
+        }
+        updateToxUI();
+      });
+
+      updateToxUI();
+
+      /* Modalità 2B: Confronto Giuridico Art. 75 vs Artt. 73-74 */
+      var lawButtons = document.querySelectorAll('[data-law-case]');
+      var lawOutcomeCard = document.getElementById('lawOutcomeCard');
+      var lawBadge = document.getElementById('lawBadge');
+      var lawTitle = document.getElementById('lawTitle');
+      var lawSummary = document.getElementById('lawSummary');
+      var lawSanction = document.getElementById('lawSanction');
+      var lawParallel = document.getElementById('lawParallel');
+
+      var lawCases = {
+        art75: {
+          penal: false,
+          badge: 'ILLECITO AMMINISTRATIVO · ART. 75 D.P.R. 309/90',
+          title: 'Detenzione per uso esclusivamente personale',
+          summary: 'Non comporta un procedimento penale né reclusione, ma attiva il procedimento amministrativo presso la Prefettura (N.O.T.) e l’invio informativo ai servizi territoriali Ser.D.',
+          sanction: 'Sospensione patente, passaporto e porto d’armi (1–36 mesi)',
+          parallel: 'Consumatore finale — nessun reato di spaccio, ma limitazione delle libertà civili'
+        },
+        art73: {
+          penal: true,
+          badge: 'REATO PENALE · ART. 73 D.P.R. 309/90',
+          title: 'Produzione, traffico e spaccio (anche cessione gratuita)',
+          summary: 'Qualsiasi cessione, vendita, produzione o detenzione non compatibile con il solo uso personale fa scattare l’imputazione penale. È la norma che colpisce direttamente i pusher su strada.',
+          sanction: 'Reclusione (fino a 6–20 anni nei casi ordinari) e multe ingenti',
+          parallel: 'Retail / pusher su strada — assorbe il rischio penale diretto della filiera'
+        },
+        art74: {
+          penal: true,
+          badge: 'REATO PENALE ASSOCIATIVO · ART. 74 D.P.R. 309/90',
+          title: 'Associazione finalizzata al traffico illecito (3 o più persone)',
+          summary: 'Quando tre o più individui si organizzano in modo stabile per commettere più delitti di traffico o sintesi illecita, la pena si aggrava drasticamente per tutti i partecipanti e ancor più per i promotori.',
+          sanction: 'Reclusione da 6 a 20 anni (oltre 20 anni per capi e promotori)',
+          parallel: 'La banda di ricercatori in «Smetto quando voglio» vista con il codice reale'
+        }
+      };
+
+      lawButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-law-case');
+          var data = lawCases[key];
+          if (!data) return;
+
+          lawButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+
+          lawOutcomeCard.classList.toggle('is-penal', data.penal);
+          lawBadge.style.color = data.penal ? 'var(--accent-red)' : 'var(--accent-blue)';
+          lawBadge.textContent = data.badge;
+          lawTitle.textContent = data.title;
+          lawSummary.textContent = data.summary;
+          lawSanction.textContent = data.sanction;
+          lawParallel.textContent = data.parallel;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
